@@ -64,7 +64,7 @@ func TestMain(m *testing.M) {
 		Tag:          envOrDefault("MONGO_TAG", "7.0.5-rc0"),
 		ExposedPorts: []string{"27017/tcp"},
 		PortBindings: map[docker.Port][]docker.PortBinding{
-			"27017/tcp": {{HostIP: "localhost", HostPort: "27017"}},
+			"27017/tcp": {{HostIP: "0.0.0.0", HostPort: "27017"}},
 		},
 	}, teardownContainer)
 	_ = mongodbContainer.Expire(120)
@@ -99,7 +99,7 @@ func TestMain(m *testing.M) {
 		},
 		ExposedPorts: []string{"9094/tcp"},
 		PortBindings: map[docker.Port][]docker.PortBinding{
-			"9094/tcp": {{HostIP: "localhost", HostPort: "9094"}},
+			"9094/tcp": {{HostIP: "0.0.0.0", HostPort: "9094"}},
 		},
 	}, teardownContainer)
 	_ = kafkaContainer.Expire(120)
